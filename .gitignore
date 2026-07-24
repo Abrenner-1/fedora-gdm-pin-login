@@ -1,0 +1,17 @@
+# Authentication databases and generated credential material
+*.gdbm
+*.db
+
+# Installer state and backups
+backups/
+disabled/
+state/
+
+# Package-manager and editor leftovers
+*.rpmnew
+*.rpmsave
+*.swp
+*~
+
+# Platform metadata
+.DS_Store

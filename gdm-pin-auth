@@ -1,0 +1,18 @@
+#%PAM-1.0
+#
+# GDM-only password-or-PIN authentication.
+# Installed and managed by gdm-pin-login/setup.sh.
+#
+# The normal Unix password is checked first. If it succeeds, "sufficient"
+# returns successfully from this substack. If it fails, pam_userdb checks the
+# same token against the local PIN database.
+
+auth        required                                     pam_env.so
+auth        required                                     pam_faildelay.so delay=2000000
+auth        sufficient                                   pam_unix.so nullok
+auth        [success=ignore default=3]                   pam_faillock.so preauth conf=/etc/security/gdm-pin-faillock.conf
+auth        [success=1 default=ignore]                   pam_userdb.so db=/etc/security/gdm-pin.gdbm crypt=crypt use_first_pass
+auth        [default=1]                                  pam_faillock.so authfail conf=/etc/security/gdm-pin-faillock.conf
+auth        [success=1 default=ignore]                   pam_faillock.so authsucc conf=/etc/security/gdm-pin-faillock.conf
+auth        required                                     pam_deny.so
+auth        sufficient                                   pam_permit.so
